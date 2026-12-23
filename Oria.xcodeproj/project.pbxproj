@@ -1,0 +1,871 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03EF799C3D08B04EAD2490FB /* FocusedElement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34C67161FB230742D3102026 /* FocusedElement.swift */; };
+		0E1B8DD4EE032B8E73B52F9C /* Acknowledgements.txt in Resources */ = {isa = PBXBuildFile; fileRef = 32B64194CFA4FD76ADED5708 /* Acknowledgements.txt */; };
+		0E2F1138460B53B7C45C4455 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8F437E313BD770ADB9A5210E /* OFL.txt */; };
+		11DD65CF261E8FD22A623972 /* StatusItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 678A15A76C7D87D1C17846EC /* StatusItemController.swift */; };
+		1B28DB65FF2C7FDF565532D6 /* DictationSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C9402C6B7B0178B06ED980 /* DictationSettingsView.swift */; };
+		1DA5830DA0694B927EAD4ECE /* PermissionsMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F5131EBE26E4348554CBA75 /* PermissionsMonitor.swift */; };
+		24E489A69FEC75B351DA390A /* SnippetService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E334ED5F6393918A8A93A7D /* SnippetService.swift */; };
+		2E230AF1134131A141C41F1F /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99E2D57CFC6E43ACDA222E9F /* HistoryView.swift */; };
+		34AC8ABFA87DF75E43EC79ED /* WindowCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760CC0C197E77CBA5BE1DDDB /* WindowCoordinator.swift */; };
+		35FD8B4A4796B5049E980D7A /* GlowViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F7E425F783C2578943EB22E /* GlowViews.swift */; };
+		380790D3A82A42875EE57A17 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC3BBA4545520BBBA09C14B /* Theme.swift */; };
+		3B63423A52E0CDDDA15CE83F /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 0541E3C3A383C32D757388EC /* AppIcon.icon */; };
+		46A5E0212BE901ACB45DD9A3 /* OriaLLM in Frameworks */ = {isa = PBXBuildFile; productRef = 9DF9D0856E57077C403F8307 /* OriaLLM */; };
+		480C67298BC51F0077C094ED /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6093413332BA128E2BF42B1F /* DesignSystem.swift */; };
+		48B5E9566FC16DBE0CDFAEE6 /* GeneralSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9289F930053A562BA85F53B /* GeneralSettingsView.swift */; };
+		53EC578D64E934F1111E8A32 /* RecordingIndicatorController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE550279A87EBF1AC66C5466 /* RecordingIndicatorController.swift */; };
+		54E742317F0B24B5DDCAFAF5 /* MenuPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22047059C7A6E51FCDA63304 /* MenuPopoverView.swift */; };
+		5739C215969ED850D1986DFC /* VocabularyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 562A7F2EBFF311C1B7783B39 /* VocabularyService.swift */; };
+		5A0BCD219AF075E3097C7EB5 /* TextInserter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E1697954D4175A81D8D3AC7 /* TextInserter.swift */; };
+		5FF0437D7889DAE376E733CF /* ClipboardSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA21A020BB81987F59212D1D /* ClipboardSnapshot.swift */; };
+		668D9B9EF93B664EA2B2EDC6 /* MenuBarIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = EADAA0E56F74E9BF077BB1AD /* MenuBarIcon.swift */; };
+		6BDBCF319756419288F6E75F /* HistoryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5B2A1D7F690316791540FBD /* HistoryService.swift */; };
+		6DB985A69051F969E5106561 /* OriaEngines in Frameworks */ = {isa = PBXBuildFile; productRef = FE529E362EC115A0E8F07966 /* OriaEngines */; };
+		6E794DF7F556963D08CDC34A /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 160E5E8BF1BC9E84C45801A5 /* AppModel.swift */; };
+		7007A8BBC8CED59AAFD60C7B /* OriaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8986D6C303078CEF18B78C3C /* OriaCore */; };
+		7666B3C8EB5872ABEEA189EB /* OriaOnboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3033BAAE594630A36211128A /* OriaOnboarding.swift */; };
+		78F574FB54AC68CDD1937975 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7F70969B4A713B20DF1F0B0E /* Assets.xcassets */; };
+		79BCF0D74C356B21EDE9A7CB /* ModelsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 160FD1E761FFBEF4D9B8C73F /* ModelsSettingsView.swift */; };
+		7A455F3F6D782FEAAFA18972 /* PrivacySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C43809060A24208FCAE76364 /* PrivacySettingsView.swift */; };
+		7A87C6B1AE27DE6237A0CC94 /* AudioRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDA3ECF399E79FC69AE106B2 /* AudioRecorder.swift */; };
+		7F9370C7B01D83AFB89E7A0A /* SpaceGrotesk-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 623686966E58E44257E9475A /* SpaceGrotesk-Bold.ttf */; };
+		854BBEDF6CD0763005854856 /* SnippetsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFB2A0896879D3796F062709 /* SnippetsSettingsView.swift */; };
+		8800AB3F13FCBE71523FA1F8 /* ApplicationsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 493CC03B002792E8F86FEFB4 /* ApplicationsSettingsView.swift */; };
+		890263B17967240299293D63 /* ModelLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B141EB1EC6924B7941EAE91 /* ModelLibrary.swift */; };
+		890856F8B185B87312A63EA4 /* AIProcessingSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3D0DB8E3E7DB0BAE753C2E4 /* AIProcessingSettingsView.swift */; };
+		8BB32CE9EB56EA5FC0A55EAB /* SpaceGrotesk-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 14ADC5E490B3DECC112CA850 /* SpaceGrotesk-SemiBold.ttf */; };
+		8F13B849C7CC8A5654A99AE7 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3264C9488561A0FC4F08788 /* SettingsStore.swift */; };
+		9208E4AD8BDFEC8BFB4054D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C89F6635F2422B5BBA818665 /* AppDelegate.swift */; };
+		96A9B4D09B23D74F1825D05D /* DebugSnapshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = F541E32321DD8AA6E2CC44CF /* DebugSnapshots.swift */; };
+		9AF6540C77CC426A3936BE49 /* UpdateController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB43CA3DB9F12B68488E1A9F /* UpdateController.swift */; };
+		9C24DCE6457CCD33E85D186C /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD25F68D878678E00E6F674 /* Typography.swift */; };
+		9D2E22474D503FDB42B9EA7E /* HardwareInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0FED369B0A7B98D4993DE43 /* HardwareInfo.swift */; };
+		AB76E33E45F4E9EBC785C36A /* DiagnosticsReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 532F6CDE0EA1B6BC494F2A56 /* DiagnosticsReport.swift */; };
+		B014D3CE914CEBC0797DB76C /* OriaMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4B52B34D6F39E5163F4E353 /* OriaMain.swift */; };
+		B142F42DC44A1246B0DF56EA /* DebugPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F15ED9C5823741A43D71E5A4 /* DebugPanelView.swift */; };
+		B2491DAED36C7B58E4B04031 /* MaclovingKit in Frameworks */ = {isa = PBXBuildFile; productRef = AA44D0A1E71D1906FEEF0D83 /* MaclovingKit */; };
+		B58B5E6DCBCDA0A2CDD0EC02 /* AboutSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0111C416A07200830E1860 /* AboutSettingsView.swift */; };
+		BB85C48086F2AA7DA2BF87B4 /* SpaceGrotesk-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CB8C7BFFF391B405E05DC5DC /* SpaceGrotesk-Regular.ttf */; };
+		BBDD56E6FF4E7BCAF7C99666 /* VocabularyLearning.swift in Sources */ = {isa = PBXBuildFile; fileRef = 342508F603445E01B90CCA8E /* VocabularyLearning.swift */; };
+		C02CF40D8918AD0011B2FF3A /* AdvancedSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336027870CDB70864FBC69C2 /* AdvancedSettingsView.swift */; };
+		C14D43064E2199DCEDDB48E0 /* ApplicationContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94CE278758330236512D2D1B /* ApplicationContext.swift */; };
+		C5E8AB598AC958FF8AE9BD3B /* SuggestionPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D44E48F9B689BCDA0E8D63DB /* SuggestionPanelController.swift */; };
+		C8DAD89A685D944468851750 /* RecordingPillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 638ABC75FDDA66A084662C9F /* RecordingPillView.swift */; };
+		CA60A94B210D5CA516CD3854 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 6E9FE42E1811F9068BE6860F /* Sparkle */; };
+		CC6F16C988B94C436D200624 /* MaclovingOnboarding in Frameworks */ = {isa = PBXBuildFile; productRef = 7D9E3B20B8D094861D580646 /* MaclovingOnboarding */; };
+		CDAB0DF99B74987E03175CC3 /* SpaceGrotesk-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A3DAC5B42679DA71CF7EB062 /* SpaceGrotesk-Medium.ttf */; };
+		D4EAE66F74E6DBBB844DE399 /* SpaceGrotesk-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 31027EE25E58E5E8F689042B /* SpaceGrotesk-Light.ttf */; };
+		D592E44A2EDFAC0C5DAC4EBF /* DictationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AECC35B7709EF3E8F1F8EBF6 /* DictationController.swift */; };
+		DD8C772398131D0B95552CE9 /* VocabularySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA500ABCD15AE195239EE273 /* VocabularySettingsView.swift */; };
+		E31572D521A1B5E14C69EAB6 /* KeyboardLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA50160EE311FD471289E5A5 /* KeyboardLayout.swift */; };
+		E68E336477A809ABF0FE55DB /* ShortcutPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 318C5FB7A3EB606A6A7EB1C5 /* ShortcutPicker.swift */; };
+		E8A01135A063D819D65CA6EE /* LaunchAtLogin.swift in Sources */ = {isa = PBXBuildFile; fileRef = F52AB9331D59E2337C76BE86 /* LaunchAtLogin.swift */; };
+		F0EA68F5CA85764521A4F793 /* HotkeyMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 005B1ACD4AC6ED7CC135AA9B /* HotkeyMonitor.swift */; };
+		F50BBDD63FD39C74E79DADCD /* MainMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = E50A53A1CE3F531A75D18636 /* MainMenu.swift */; };
+		F82E6B569EE3DC743DB3CC61 /* SoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 112304E4574E07E912C35E00 /* SoundPlayer.swift */; };
+		FE35631F0C9C9970CEFB6DB3 /* AppIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F422C17A3CAEE4BFE193A60 /* AppIcon.swift */; };
+		FE63C136B180B5A3D4F0A0EF /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79B5372F820CB305264D95D6 /* SettingsWindowController.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		005B1ACD4AC6ED7CC135AA9B /* HotkeyMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyMonitor.swift; sourceTree = "<group>"; };
+		0541E3C3A383C32D757388EC /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		112304E4574E07E912C35E00 /* SoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPlayer.swift; sourceTree = "<group>"; };
+		14ADC5E490B3DECC112CA850 /* SpaceGrotesk-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-SemiBold.ttf"; sourceTree = "<group>"; };
+		160E5E8BF1BC9E84C45801A5 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		160FD1E761FFBEF4D9B8C73F /* ModelsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelsSettingsView.swift; sourceTree = "<group>"; };
+		1EC840C0B328DEEC88F3FF45 /* Oria.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Oria.xcconfig; sourceTree = "<group>"; };
+		1F0111C416A07200830E1860 /* AboutSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutSettingsView.swift; sourceTree = "<group>"; };
+		22047059C7A6E51FCDA63304 /* MenuPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuPopoverView.swift; sourceTree = "<group>"; };
+		2F5131EBE26E4348554CBA75 /* PermissionsMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsMonitor.swift; sourceTree = "<group>"; };
+		3033BAAE594630A36211128A /* OriaOnboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OriaOnboarding.swift; sourceTree = "<group>"; };
+		31027EE25E58E5E8F689042B /* SpaceGrotesk-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Light.ttf"; sourceTree = "<group>"; };
+		318C5FB7A3EB606A6A7EB1C5 /* ShortcutPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutPicker.swift; sourceTree = "<group>"; };
+		32B64194CFA4FD76ADED5708 /* Acknowledgements.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Acknowledgements.txt; sourceTree = "<group>"; };
+		336027870CDB70864FBC69C2 /* AdvancedSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedSettingsView.swift; sourceTree = "<group>"; };
+		342508F603445E01B90CCA8E /* VocabularyLearning.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VocabularyLearning.swift; sourceTree = "<group>"; };
+		34C67161FB230742D3102026 /* FocusedElement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusedElement.swift; sourceTree = "<group>"; };
+		3DDDE6B73DDBB4F501C2D84A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		3E1697954D4175A81D8D3AC7 /* TextInserter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInserter.swift; sourceTree = "<group>"; };
+		3F7E425F783C2578943EB22E /* GlowViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlowViews.swift; sourceTree = "<group>"; };
+		493CC03B002792E8F86FEFB4 /* ApplicationsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationsSettingsView.swift; sourceTree = "<group>"; };
+		4E334ED5F6393918A8A93A7D /* SnippetService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnippetService.swift; sourceTree = "<group>"; };
+		532F6CDE0EA1B6BC494F2A56 /* DiagnosticsReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsReport.swift; sourceTree = "<group>"; };
+		562A7F2EBFF311C1B7783B39 /* VocabularyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VocabularyService.swift; sourceTree = "<group>"; };
+		5EC3BBA4545520BBBA09C14B /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		6093413332BA128E2BF42B1F /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		623686966E58E44257E9475A /* SpaceGrotesk-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Bold.ttf"; sourceTree = "<group>"; };
+		638ABC75FDDA66A084662C9F /* RecordingPillView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingPillView.swift; sourceTree = "<group>"; };
+		678A15A76C7D87D1C17846EC /* StatusItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemController.swift; sourceTree = "<group>"; };
+		74D23F8C760D971643C8704B /* Oria.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Oria.entitlements; sourceTree = "<group>"; };
+		760CC0C197E77CBA5BE1DDDB /* WindowCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowCoordinator.swift; sourceTree = "<group>"; };
+		79B5372F820CB305264D95D6 /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
+		7F70969B4A713B20DF1F0B0E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8AD25F68D878678E00E6F674 /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
+		8B141EB1EC6924B7941EAE91 /* ModelLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelLibrary.swift; sourceTree = "<group>"; };
+		8F422C17A3CAEE4BFE193A60 /* AppIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIcon.swift; sourceTree = "<group>"; };
+		8F437E313BD770ADB9A5210E /* OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = OFL.txt; sourceTree = "<group>"; };
+		94CE278758330236512D2D1B /* ApplicationContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationContext.swift; sourceTree = "<group>"; };
+		99E2D57CFC6E43ACDA222E9F /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		A3264C9488561A0FC4F08788 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		A3DAC5B42679DA71CF7EB062 /* SpaceGrotesk-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Medium.ttf"; sourceTree = "<group>"; };
+		A5B2A1D7F690316791540FBD /* HistoryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryService.swift; sourceTree = "<group>"; };
+		AB43CA3DB9F12B68488E1A9F /* UpdateController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateController.swift; sourceTree = "<group>"; };
+		AECC35B7709EF3E8F1F8EBF6 /* DictationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationController.swift; sourceTree = "<group>"; };
+		B4B52B34D6F39E5163F4E353 /* OriaMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OriaMain.swift; sourceTree = "<group>"; };
+		C3D0DB8E3E7DB0BAE753C2E4 /* AIProcessingSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIProcessingSettingsView.swift; sourceTree = "<group>"; };
+		C43809060A24208FCAE76364 /* PrivacySettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacySettingsView.swift; sourceTree = "<group>"; };
+		C48F9A79C5821F7CD9D4E1BB /* Oria.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Oria.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C89F6635F2422B5BBA818665 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		CA21A020BB81987F59212D1D /* ClipboardSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardSnapshot.swift; sourceTree = "<group>"; };
+		CB8C7BFFF391B405E05DC5DC /* SpaceGrotesk-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Regular.ttf"; sourceTree = "<group>"; };
+		CDA3ECF399E79FC69AE106B2 /* AudioRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorder.swift; sourceTree = "<group>"; };
+		D44E48F9B689BCDA0E8D63DB /* SuggestionPanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggestionPanelController.swift; sourceTree = "<group>"; };
+		DA6443F5A7900777CB2442EE /* OriaKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = OriaKit; path = Packages/OriaKit; sourceTree = SOURCE_ROOT; };
+		E0FED369B0A7B98D4993DE43 /* HardwareInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HardwareInfo.swift; sourceTree = "<group>"; };
+		E50A53A1CE3F531A75D18636 /* MainMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMenu.swift; sourceTree = "<group>"; };
+		E5C9402C6B7B0178B06ED980 /* DictationSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictationSettingsView.swift; sourceTree = "<group>"; };
+		EA500ABCD15AE195239EE273 /* VocabularySettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VocabularySettingsView.swift; sourceTree = "<group>"; };
+		EADAA0E56F74E9BF077BB1AD /* MenuBarIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarIcon.swift; sourceTree = "<group>"; };
+		F15ED9C5823741A43D71E5A4 /* DebugPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugPanelView.swift; sourceTree = "<group>"; };
+		F52AB9331D59E2337C76BE86 /* LaunchAtLogin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLogin.swift; sourceTree = "<group>"; };
+		F541E32321DD8AA6E2CC44CF /* DebugSnapshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugSnapshots.swift; sourceTree = "<group>"; };
+		F9289F930053A562BA85F53B /* GeneralSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsView.swift; sourceTree = "<group>"; };
+		FA50160EE311FD471289E5A5 /* KeyboardLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardLayout.swift; sourceTree = "<group>"; };
+		FE550279A87EBF1AC66C5466 /* RecordingIndicatorController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingIndicatorController.swift; sourceTree = "<group>"; };
+		FFB2A0896879D3796F062709 /* SnippetsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnippetsSettingsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3632B9E757BFC498BD594A50 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7007A8BBC8CED59AAFD60C7B /* OriaCore in Frameworks */,
+				6DB985A69051F969E5106561 /* OriaEngines in Frameworks */,
+				46A5E0212BE901ACB45DD9A3 /* OriaLLM in Frameworks */,
+				B2491DAED36C7B58E4B04031 /* MaclovingKit in Frameworks */,
+				CC6F16C988B94C436D200624 /* MaclovingOnboarding in Frameworks */,
+				CA60A94B210D5CA516CD3854 /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		03CF4F7D448AEA0840AEBA1F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				32B64194CFA4FD76ADED5708 /* Acknowledgements.txt */,
+				0541E3C3A383C32D757388EC /* AppIcon.icon */,
+				7F70969B4A713B20DF1F0B0E /* Assets.xcassets */,
+				3DDDE6B73DDBB4F501C2D84A /* Info.plist */,
+				74D23F8C760D971643C8704B /* Oria.entitlements */,
+				1E4CE7362F2D3F183332947A /* Fonts */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		0FCD8AB03B386BD65992B2F6 /* Permissions */ = {
+			isa = PBXGroup;
+			children = (
+				2F5131EBE26E4348554CBA75 /* PermissionsMonitor.swift */,
+			);
+			path = Permissions;
+			sourceTree = "<group>";
+		};
+		11317A697B3A7C475DFA15DC /* Diagnostics */ = {
+			isa = PBXGroup;
+			children = (
+				F15ED9C5823741A43D71E5A4 /* DebugPanelView.swift */,
+				F541E32321DD8AA6E2CC44CF /* DebugSnapshots.swift */,
+				532F6CDE0EA1B6BC494F2A56 /* DiagnosticsReport.swift */,
+			);
+			path = Diagnostics;
+			sourceTree = "<group>";
+		};
+		1B4BA4898A7395E84B232D22 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				3033BAAE594630A36211128A /* OriaOnboarding.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		1B8EBBFDF59812CF511F8E1D /* Vocabulary */ = {
+			isa = PBXGroup;
+			children = (
+				4E334ED5F6393918A8A93A7D /* SnippetService.swift */,
+				342508F603445E01B90CCA8E /* VocabularyLearning.swift */,
+				562A7F2EBFF311C1B7783B39 /* VocabularyService.swift */,
+			);
+			path = Vocabulary;
+			sourceTree = "<group>";
+		};
+		1E4CE7362F2D3F183332947A /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				8F437E313BD770ADB9A5210E /* OFL.txt */,
+				623686966E58E44257E9475A /* SpaceGrotesk-Bold.ttf */,
+				31027EE25E58E5E8F689042B /* SpaceGrotesk-Light.ttf */,
+				A3DAC5B42679DA71CF7EB062 /* SpaceGrotesk-Medium.ttf */,
+				CB8C7BFFF391B405E05DC5DC /* SpaceGrotesk-Regular.ttf */,
+				14ADC5E490B3DECC112CA850 /* SpaceGrotesk-SemiBold.ttf */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		24B7E913EF95BD3B06F4B987 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				03CF4F7D448AEA0840AEBA1F /* Resources */,
+				8541539C6367E211FB928C92 /* Sources */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		3860DA8536D01159F4781025 /* Context */ = {
+			isa = PBXGroup;
+			children = (
+				94CE278758330236512D2D1B /* ApplicationContext.swift */,
+			);
+			path = Context;
+			sourceTree = "<group>";
+		};
+		4775487184B703E35EA369A7 /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				EADAA0E56F74E9BF077BB1AD /* MenuBarIcon.swift */,
+				22047059C7A6E51FCDA63304 /* MenuPopoverView.swift */,
+				678A15A76C7D87D1C17846EC /* StatusItemController.swift */,
+			);
+			path = MenuBar;
+			sourceTree = "<group>";
+		};
+		5B40458C160959708F26CC6D /* Hotkeys */ = {
+			isa = PBXGroup;
+			children = (
+				005B1ACD4AC6ED7CC135AA9B /* HotkeyMonitor.swift */,
+			);
+			path = Hotkeys;
+			sourceTree = "<group>";
+		};
+		6FB2B59A2E8560107FA18C73 /* History */ = {
+			isa = PBXGroup;
+			children = (
+				99E2D57CFC6E43ACDA222E9F /* HistoryView.swift */,
+			);
+			path = History;
+			sourceTree = "<group>";
+		};
+		748E2573E016D53D4524013A /* Insertion */ = {
+			isa = PBXGroup;
+			children = (
+				CA21A020BB81987F59212D1D /* ClipboardSnapshot.swift */,
+				34C67161FB230742D3102026 /* FocusedElement.swift */,
+				FA50160EE311FD471289E5A5 /* KeyboardLayout.swift */,
+				3E1697954D4175A81D8D3AC7 /* TextInserter.swift */,
+			);
+			path = Insertion;
+			sourceTree = "<group>";
+		};
+		80005C0BEEB65DE3BC3BF7A9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C48F9A79C5821F7CD9D4E1BB /* Oria.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		810323BE2602D25067081861 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				1F0111C416A07200830E1860 /* AboutSettingsView.swift */,
+				336027870CDB70864FBC69C2 /* AdvancedSettingsView.swift */,
+				C3D0DB8E3E7DB0BAE753C2E4 /* AIProcessingSettingsView.swift */,
+				493CC03B002792E8F86FEFB4 /* ApplicationsSettingsView.swift */,
+				E5C9402C6B7B0178B06ED980 /* DictationSettingsView.swift */,
+				F9289F930053A562BA85F53B /* GeneralSettingsView.swift */,
+				160FD1E761FFBEF4D9B8C73F /* ModelsSettingsView.swift */,
+				C43809060A24208FCAE76364 /* PrivacySettingsView.swift */,
+				79B5372F820CB305264D95D6 /* SettingsWindowController.swift */,
+				318C5FB7A3EB606A6A7EB1C5 /* ShortcutPicker.swift */,
+				FFB2A0896879D3796F062709 /* SnippetsSettingsView.swift */,
+				EA500ABCD15AE195239EE273 /* VocabularySettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		8541539C6367E211FB928C92 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				D67F9AF72B6C073D7D4F9CAE /* App */,
+				3860DA8536D01159F4781025 /* Context */,
+				11317A697B3A7C475DFA15DC /* Diagnostics */,
+				F5061F576BCE8DE1B6C63ECE /* Dictation */,
+				E0F3237CB7A4CADFAB227E88 /* History */,
+				5B40458C160959708F26CC6D /* Hotkeys */,
+				748E2573E016D53D4524013A /* Insertion */,
+				D4DC862CA793494FA4A3DA34 /* Models */,
+				0FCD8AB03B386BD65992B2F6 /* Permissions */,
+				C343DB391FD78E31999AFB86 /* Settings */,
+				9DA1799D4D6C029540913E6D /* Support */,
+				F8EF33B4E76C93C13BA2C557 /* UI */,
+				1B8EBBFDF59812CF511F8E1D /* Vocabulary */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		8542FF379C2DF6D836A8BDE7 /* Glow */ = {
+			isa = PBXGroup;
+			children = (
+				3F7E425F783C2578943EB22E /* GlowViews.swift */,
+			);
+			path = Glow;
+			sourceTree = "<group>";
+		};
+		9DA1799D4D6C029540913E6D /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				E0FED369B0A7B98D4993DE43 /* HardwareInfo.swift */,
+				F52AB9331D59E2337C76BE86 /* LaunchAtLogin.swift */,
+				112304E4574E07E912C35E00 /* SoundPlayer.swift */,
+				AB43CA3DB9F12B68488E1A9F /* UpdateController.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		C0B9BA1ECD0F05321DBE44FE /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				DA6443F5A7900777CB2442EE /* OriaKit */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		C343DB391FD78E31999AFB86 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				A3264C9488561A0FC4F08788 /* SettingsStore.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		D4DC862CA793494FA4A3DA34 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				8B141EB1EC6924B7941EAE91 /* ModelLibrary.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		D67F9AF72B6C073D7D4F9CAE /* App */ = {
+			isa = PBXGroup;
+			children = (
+				C89F6635F2422B5BBA818665 /* AppDelegate.swift */,
+				160E5E8BF1BC9E84C45801A5 /* AppModel.swift */,
+				E50A53A1CE3F531A75D18636 /* MainMenu.swift */,
+				B4B52B34D6F39E5163F4E353 /* OriaMain.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E0F3237CB7A4CADFAB227E88 /* History */ = {
+			isa = PBXGroup;
+			children = (
+				A5B2A1D7F690316791540FBD /* HistoryService.swift */,
+			);
+			path = History;
+			sourceTree = "<group>";
+		};
+		E34F39928CAAEFD29965129F /* Indicator */ = {
+			isa = PBXGroup;
+			children = (
+				FE550279A87EBF1AC66C5466 /* RecordingIndicatorController.swift */,
+				638ABC75FDDA66A084662C9F /* RecordingPillView.swift */,
+				D44E48F9B689BCDA0E8D63DB /* SuggestionPanelController.swift */,
+			);
+			path = Indicator;
+			sourceTree = "<group>";
+		};
+		F5061F576BCE8DE1B6C63ECE /* Dictation */ = {
+			isa = PBXGroup;
+			children = (
+				CDA3ECF399E79FC69AE106B2 /* AudioRecorder.swift */,
+				AECC35B7709EF3E8F1F8EBF6 /* DictationController.swift */,
+			);
+			path = Dictation;
+			sourceTree = "<group>";
+		};
+		F80301F01B69F279C8BC2302 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				1EC840C0B328DEEC88F3FF45 /* Oria.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		F8EF33B4E76C93C13BA2C557 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				760CC0C197E77CBA5BE1DDDB /* WindowCoordinator.swift */,
+				FD1001823A3EAB79278D3549 /* DesignSystem */,
+				8542FF379C2DF6D836A8BDE7 /* Glow */,
+				6FB2B59A2E8560107FA18C73 /* History */,
+				E34F39928CAAEFD29965129F /* Indicator */,
+				4775487184B703E35EA369A7 /* MenuBar */,
+				1B4BA4898A7395E84B232D22 /* Onboarding */,
+				810323BE2602D25067081861 /* Settings */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		FC82026444F737B854F35517 = {
+			isa = PBXGroup;
+			children = (
+				24B7E913EF95BD3B06F4B987 /* App */,
+				F80301F01B69F279C8BC2302 /* Config */,
+				C0B9BA1ECD0F05321DBE44FE /* Packages */,
+				80005C0BEEB65DE3BC3BF7A9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FD1001823A3EAB79278D3549 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				8F422C17A3CAEE4BFE193A60 /* AppIcon.swift */,
+				6093413332BA128E2BF42B1F /* DesignSystem.swift */,
+				5EC3BBA4545520BBBA09C14B /* Theme.swift */,
+				8AD25F68D878678E00E6F674 /* Typography.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4A147C58E2B346BC47FC9293 /* Oria */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 97ED239691291CE3D5762435 /* Build configuration list for PBXNativeTarget "Oria" */;
+			buildPhases = (
+				F790104A5086A96DB89EBE40 /* Sources */,
+				F025FBD5008F3143FF884A7C /* Resources */,
+				3632B9E757BFC498BD594A50 /* Frameworks */,
+				F344BC718E85639105122900 /* Remove unused FluidAudio TTS resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Oria;
+			packageProductDependencies = (
+				8986D6C303078CEF18B78C3C /* OriaCore */,
+				FE529E362EC115A0E8F07966 /* OriaEngines */,
+				9DF9D0856E57077C403F8307 /* OriaLLM */,
+				AA44D0A1E71D1906FEEF0D83 /* MaclovingKit */,
+				7D9E3B20B8D094861D580646 /* MaclovingOnboarding */,
+				6E9FE42E1811F9068BE6860F /* Sparkle */,
+			);
+			productName = Oria;
+			productReference = C48F9A79C5821F7CD9D4E1BB /* Oria.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4895A6A396106D5C15C6263A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					4A147C58E2B346BC47FC9293 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 4D3C0FE63416587BFA846116 /* Build configuration list for PBXProject "Oria" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = FC82026444F737B854F35517;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				0DEF8B8DB5DCF2F5799650AA /* XCRemoteSwiftPackageReference "MaclovingKit" */,
+				8C23604147BD52E772E70FCB /* XCRemoteSwiftPackageReference "Sparkle" */,
+				DB0CDFAEDA3EB05A4EB464C3 /* XCLocalSwiftPackageReference "Packages/OriaKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 80005C0BEEB65DE3BC3BF7A9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4A147C58E2B346BC47FC9293 /* Oria */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F025FBD5008F3143FF884A7C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0E1B8DD4EE032B8E73B52F9C /* Acknowledgements.txt in Resources */,
+				3B63423A52E0CDDDA15CE83F /* AppIcon.icon in Resources */,
+				78F574FB54AC68CDD1937975 /* Assets.xcassets in Resources */,
+				0E2F1138460B53B7C45C4455 /* OFL.txt in Resources */,
+				7F9370C7B01D83AFB89E7A0A /* SpaceGrotesk-Bold.ttf in Resources */,
+				D4EAE66F74E6DBBB844DE399 /* SpaceGrotesk-Light.ttf in Resources */,
+				CDAB0DF99B74987E03175CC3 /* SpaceGrotesk-Medium.ttf in Resources */,
+				BB85C48086F2AA7DA2BF87B4 /* SpaceGrotesk-Regular.ttf in Resources */,
+				8BB32CE9EB56EA5FC0A55EAB /* SpaceGrotesk-SemiBold.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F344BC718E85639105122900 /* Remove unused FluidAudio TTS resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Remove unused FluidAudio TTS resources";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "rm -rf \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FluidAudio_FluidAudio.bundle\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F790104A5086A96DB89EBE40 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				890856F8B185B87312A63EA4 /* AIProcessingSettingsView.swift in Sources */,
+				B58B5E6DCBCDA0A2CDD0EC02 /* AboutSettingsView.swift in Sources */,
+				C02CF40D8918AD0011B2FF3A /* AdvancedSettingsView.swift in Sources */,
+				9208E4AD8BDFEC8BFB4054D9 /* AppDelegate.swift in Sources */,
+				FE35631F0C9C9970CEFB6DB3 /* AppIcon.swift in Sources */,
+				6E794DF7F556963D08CDC34A /* AppModel.swift in Sources */,
+				C14D43064E2199DCEDDB48E0 /* ApplicationContext.swift in Sources */,
+				8800AB3F13FCBE71523FA1F8 /* ApplicationsSettingsView.swift in Sources */,
+				7A87C6B1AE27DE6237A0CC94 /* AudioRecorder.swift in Sources */,
+				5FF0437D7889DAE376E733CF /* ClipboardSnapshot.swift in Sources */,
+				B142F42DC44A1246B0DF56EA /* DebugPanelView.swift in Sources */,
+				96A9B4D09B23D74F1825D05D /* DebugSnapshots.swift in Sources */,
+				480C67298BC51F0077C094ED /* DesignSystem.swift in Sources */,
+				AB76E33E45F4E9EBC785C36A /* DiagnosticsReport.swift in Sources */,
+				D592E44A2EDFAC0C5DAC4EBF /* DictationController.swift in Sources */,
+				1B28DB65FF2C7FDF565532D6 /* DictationSettingsView.swift in Sources */,
+				03EF799C3D08B04EAD2490FB /* FocusedElement.swift in Sources */,
+				48B5E9566FC16DBE0CDFAEE6 /* GeneralSettingsView.swift in Sources */,
+				35FD8B4A4796B5049E980D7A /* GlowViews.swift in Sources */,
+				9D2E22474D503FDB42B9EA7E /* HardwareInfo.swift in Sources */,
+				6BDBCF319756419288F6E75F /* HistoryService.swift in Sources */,
+				2E230AF1134131A141C41F1F /* HistoryView.swift in Sources */,
+				F0EA68F5CA85764521A4F793 /* HotkeyMonitor.swift in Sources */,
+				E31572D521A1B5E14C69EAB6 /* KeyboardLayout.swift in Sources */,
+				E8A01135A063D819D65CA6EE /* LaunchAtLogin.swift in Sources */,
+				F50BBDD63FD39C74E79DADCD /* MainMenu.swift in Sources */,
+				668D9B9EF93B664EA2B2EDC6 /* MenuBarIcon.swift in Sources */,
+				54E742317F0B24B5DDCAFAF5 /* MenuPopoverView.swift in Sources */,
+				890263B17967240299293D63 /* ModelLibrary.swift in Sources */,
+				79BCF0D74C356B21EDE9A7CB /* ModelsSettingsView.swift in Sources */,
+				B014D3CE914CEBC0797DB76C /* OriaMain.swift in Sources */,
+				7666B3C8EB5872ABEEA189EB /* OriaOnboarding.swift in Sources */,
+				1DA5830DA0694B927EAD4ECE /* PermissionsMonitor.swift in Sources */,
+				7A455F3F6D782FEAAFA18972 /* PrivacySettingsView.swift in Sources */,
+				53EC578D64E934F1111E8A32 /* RecordingIndicatorController.swift in Sources */,
+				C8DAD89A685D944468851750 /* RecordingPillView.swift in Sources */,
+				8F13B849C7CC8A5654A99AE7 /* SettingsStore.swift in Sources */,
+				FE63C136B180B5A3D4F0A0EF /* SettingsWindowController.swift in Sources */,
+				E68E336477A809ABF0FE55DB /* ShortcutPicker.swift in Sources */,
+				24E489A69FEC75B351DA390A /* SnippetService.swift in Sources */,
+				854BBEDF6CD0763005854856 /* SnippetsSettingsView.swift in Sources */,
+				F82E6B569EE3DC743DB3CC61 /* SoundPlayer.swift in Sources */,
+				11DD65CF261E8FD22A623972 /* StatusItemController.swift in Sources */,
+				C5E8AB598AC958FF8AE9BD3B /* SuggestionPanelController.swift in Sources */,
+				5A0BCD219AF075E3097C7EB5 /* TextInserter.swift in Sources */,
+				380790D3A82A42875EE57A17 /* Theme.swift in Sources */,
+				9C24DCE6457CCD33E85D186C /* Typography.swift in Sources */,
+				9AF6540C77CC426A3936BE49 /* UpdateController.swift in Sources */,
+				BBDD56E6FF4E7BCAF7C99666 /* VocabularyLearning.swift in Sources */,
+				5739C215969ED850D1986DFC /* VocabularyService.swift in Sources */,
+				DD8C772398131D0B95552CE9 /* VocabularySettingsView.swift in Sources */,
+				34AC8ABFA87DF75E43EC79ED /* WindowCoordinator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		067A2ABCB8526C521BF836A7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1EC840C0B328DEEC88F3FF45 /* Oria.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		317D3334AAA661FC0DDEFF93 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Resources/Oria.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.oria;
+				PRODUCT_NAME = Oria;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			};
+			name = Debug;
+		};
+		E3EED40E1584750DA74540C5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Resources/Oria.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEPLOYMENT_POSTPROCESSING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.oria;
+				PRODUCT_NAME = Oria;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		F3C267E009C088D6B9B5BFA4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1EC840C0B328DEEC88F3FF45 /* Oria.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4D3C0FE63416587BFA846116 /* Build configuration list for PBXProject "Oria" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				067A2ABCB8526C521BF836A7 /* Debug */,
+				F3C267E009C088D6B9B5BFA4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		97ED239691291CE3D5762435 /* Build configuration list for PBXNativeTarget "Oria" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				317D3334AAA661FC0DDEFF93 /* Debug */,
+				E3EED40E1584750DA74540C5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		DB0CDFAEDA3EB05A4EB464C3 /* XCLocalSwiftPackageReference "Packages/OriaKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/OriaKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		0DEF8B8DB5DCF2F5799650AA /* XCRemoteSwiftPackageReference "MaclovingKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/maclovingapp-org/macloving-kit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+		8C23604147BD52E772E70FCB /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.10.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6E9FE42E1811F9068BE6860F /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8C23604147BD52E772E70FCB /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+		7D9E3B20B8D094861D580646 /* MaclovingOnboarding */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0DEF8B8DB5DCF2F5799650AA /* XCRemoteSwiftPackageReference "MaclovingKit" */;
+			productName = MaclovingOnboarding;
+		};
+		8986D6C303078CEF18B78C3C /* OriaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OriaCore;
+		};
+		9DF9D0856E57077C403F8307 /* OriaLLM */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OriaLLM;
+		};
+		AA44D0A1E71D1906FEEF0D83 /* MaclovingKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0DEF8B8DB5DCF2F5799650AA /* XCRemoteSwiftPackageReference "MaclovingKit" */;
+			productName = MaclovingKit;
+		};
+		FE529E362EC115A0E8F07966 /* OriaEngines */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OriaEngines;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 4895A6A396106D5C15C6263A /* Project object */;
+}

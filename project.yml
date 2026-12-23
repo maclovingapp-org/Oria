@@ -1,0 +1,108 @@
+name: Oria
+options:
+  bundleIdPrefix: com.macloving
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+configFiles:
+  Debug: Config/Oria.xcconfig
+  Release: Config/Oria.xcconfig
+packages:
+  OriaKit:
+    path: Packages/OriaKit
+  MaclovingKit:
+    url: https://github.com/maclovingapp-org/macloving-kit
+    from: 1.0.0
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.10.0
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    ENABLE_HARDENED_RUNTIME: YES
+    DEAD_CODE_STRIPPING: YES
+targets:
+  Oria:
+    type: application
+    platform: macOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+    dependencies:
+      - package: OriaKit
+        product: OriaCore
+      - package: OriaKit
+        product: OriaEngines
+      - package: OriaKit
+        product: OriaLLM
+      - package: MaclovingKit
+        product: MaclovingKit
+      - package: MaclovingKit
+        product: MaclovingOnboarding
+      - package: Sparkle
+        product: Sparkle
+    info:
+      path: App/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Oria
+        CFBundleName: Oria
+        # From Config/Version.xcconfig, regenerated before every build (Scripts/bump-version.sh).
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.productivity
+        LSMinimumSystemVersion: "14.0"
+        NSMicrophoneUsageDescription: Oria needs microphone access to transcribe your voice. Audio is processed on your Mac and never leaves it.
+        NSHumanReadableCopyright: "© 2026 Macloving, a Space Cherries LLC product. All rights reserved."
+        # Sparkle public key for Macloving updates (private key: this Mac's keychain, account "oria").
+        # MaclovingKit sets the feed, so there is no SUFeedURL. Never change the key: shipped copies check it.
+        SUPublicEDKey: lnsPPC0VxqkwS3A6sQ6oXZoi+GMzVeEDkU7FLiqNNIw=
+        SUEnableInstallerLauncherService: false
+    postBuildScripts:
+      # FluidAudio bundles text-to-speech lexicon data (~1 MB, GPL-derived) that only its
+      # TTS code reads. Oria uses its speech recognition and voice detection, never TTS, so
+      # drop the bundle before Xcode signs the app.
+      - name: Remove unused FluidAudio TTS resources
+        script: 'rm -rf "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FluidAudio_FluidAudio.bundle"'
+        basedOnDependencyAnalysis: false
+        showEnvVarsInLog: false
+    entitlements:
+      path: App/Resources/Oria.entitlements
+      properties:
+        com.apple.security.device.audio-input: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macloving.oria
+        PRODUCT_NAME: Oria
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        COMBINE_HIDPI_IMAGES: YES
+        ENABLE_APP_SANDBOX: NO
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+        Release:
+          # Strip symbols from the shipped binary (the dSYM keeps them for crash reports).
+          DEPLOYMENT_POSTPROCESSING: YES
+schemes:
+  Oria:
+    build:
+      targets:
+        Oria: all
+      # Every build gets a new build number (VERSION + Config/BuildNumber).
+      preActions:
+        - name: Bump build number
+          script: '"$SRCROOT/Scripts/bump-version.sh"'
+          settingsTarget: Oria
+      # Oria is Apple silicon only; Sparkle and the Swift back-deployment libraries ship Universal.
+      # Runs after Xcode has copied the Swift libraries and signed the app (also for archives).
+      postActions:
+        - name: Thin embedded frameworks to arm64
+          script: '"$SRCROOT/Scripts/thin-frameworks.sh"'
+          settingsTarget: Oria
+    run:
+      config: Debug
+    test:
+      config: Debug

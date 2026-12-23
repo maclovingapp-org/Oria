@@ -1,0 +1,14 @@
+.DS_Store
+build/
+DerivedData/
+.build/
+.swiftpm/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+Packages/OriaKit/.build/
+*.xcresult
+TestAudio/
+Config/Local.xcconfig
+Config/Version.xcconfig
+graphify-out/
+*.profraw

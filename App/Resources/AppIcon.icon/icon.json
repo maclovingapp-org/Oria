@@ -1,0 +1,17 @@
+{
+  "fill" : {
+    "solid" : "extended-srgb:0.02000,0.02000,0.02300,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        { "glass" : true, "image-name" : "line.png", "name" : "voice line" }
+      ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.55 },
+      "translucency" : { "enabled" : true, "value" : 0.5 }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [ "macOS" ]
+  }
+}

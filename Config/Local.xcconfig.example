@@ -1,0 +1,4 @@
+// Copy to Config/Local.xcconfig (gitignored) and set your Apple Developer team to keep a
+// stable code signature, so macOS remembers Oria's Accessibility permission across builds.
+DEVELOPMENT_TEAM =
+CODE_SIGN_IDENTITY = Apple Development

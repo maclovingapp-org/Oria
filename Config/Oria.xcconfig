@@ -1,0 +1,16 @@
+// Shared build settings. Local, uncommitted overrides (e.g. your signing team) go in
+// Config/Local.xcconfig — see Config/Local.xcconfig.example.
+//
+// Without a team, builds are ad-hoc signed ("Sign to Run Locally"). macOS ties the
+// Accessibility permission to the code signature, so ad-hoc builds may need the permission
+// re-granted after rebuilding. Setting DEVELOPMENT_TEAM keeps permissions stable.
+CODE_SIGN_IDENTITY = -
+
+// Apple silicon only: MLX and the Neural Engine models need it, so an Intel slice would only
+// add ~50 MB and launch on Macs that can't run Oria.
+ARCHS = arm64
+
+// Version and build number, regenerated before every build by Scripts/bump-version.sh.
+#include? "Version.xcconfig"
+
+#include? "Local.xcconfig"

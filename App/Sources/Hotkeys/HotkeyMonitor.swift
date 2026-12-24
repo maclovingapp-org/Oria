@@ -40,6 +40,7 @@ final class HotkeyMonitor {
     private var tap: CFMachPort?
     private var source: CFRunLoopSource?
     private var shortcutHeld = false
+    private var consumedKeys = ConsumedKeys()
     private let logger = OriaLog.logger(.hotkey)
 
     static let escapeKeyCode: UInt16 = 53
@@ -85,6 +86,7 @@ final class HotkeyMonitor {
         source = nil
         isRunning = false
         shortcutHeld = false
+        consumedKeys.reset()
     }
 
     /// The parts of a keyboard event the monitor needs, copied out of the (non-Sendable) CGEvent.
@@ -109,6 +111,7 @@ final class HotkeyMonitor {
             // The system disables slow taps; turn it back on, then catch up on a release that
             // happened while it was off so push-to-talk can't get stuck recording.
             if let tap { CGEvent.tapEnable(tap: tap, enable: true) }
+            consumedKeys.reset()
             if shortcutHeld, !isShortcutPhysicallyDown() {
                 shortcutHeld = false
                 deliver(.shortcutUp)
@@ -117,7 +120,7 @@ final class HotkeyMonitor {
         case .flagsChanged:
             return handleFlagsChanged(event)
         case .keyDown:
-            return handleKeyDown(event)
+            return consumedKeys.press(event.keyCode, isRepeat: event.isRepeat, consumed: handleKeyDown(event))
         case .keyUp:
             return handleKeyUp(event)
         default:
@@ -190,15 +193,11 @@ final class HotkeyMonitor {
 
     private func handleKeyUp(_ event: KeyEvent) -> Bool {
         let keyCode = event.keyCode
-        if keyCode == Self.escapeKeyCode, capturesEscape { return true }
-        if case .keyCombo(let comboKey, _, _) = shortcut, keyCode == comboKey {
-            if shortcutHeld {
-                shortcutHeld = false
-                deliver(.shortcutUp)
-            }
-            return true
+        if case .keyCombo(let comboKey, _, _) = shortcut, keyCode == comboKey, shortcutHeld {
+            shortcutHeld = false
+            deliver(.shortcutUp)
         }
-        return false
+        return consumedKeys.release(keyCode)
     }
 
     /// Hands the event to the app after the tap callback returns, so the keystroke itself is

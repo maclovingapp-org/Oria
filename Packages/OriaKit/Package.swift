@@ -70,5 +70,7 @@ let package = Package(
             dependencies: ["OriaCore", "OriaEngines", "OriaLLM"]
         ),
         .testTarget(name: "OriaCoreTests", dependencies: ["OriaCore"]),
+        // Parsing only: MLX itself can't run under `swift test`.
+        .testTarget(name: "OriaCohereTests", dependencies: ["OriaCohere"]),
     ]
 )

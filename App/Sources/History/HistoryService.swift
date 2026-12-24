@@ -18,7 +18,12 @@ final class HistoryService {
     init(paths: OriaPaths) {
         self.paths = paths
         do {
-            store = try HistoryStore(url: paths.historyDatabase)
+            let opened = try HistoryStore.open(url: paths.historyDatabase)
+            store = opened.store
+            if opened.setAside != nil {
+                lastError = "The history database was damaged. It was set aside and a new one was started."
+                OriaLog.logger(.history).error("Damaged history database set aside")
+            }
         } catch {
             store = nil
             lastError = error.localizedDescription
@@ -89,6 +94,8 @@ final class HistoryService {
             for file in expired {
                 try? FileManager.default.removeItem(at: recordings.appendingPathComponent(file))
             }
+            // Also recordings no history entry points to (Oria quit between writing the two).
+            OriaPaths.removeFiles(in: recordings, writtenBefore: cutoff)
             if retention == .never { try? FileManager.default.removeItem(at: recordings) }
         }.value
         if !expired.isEmpty { revision += 1 }

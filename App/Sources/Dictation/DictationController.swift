@@ -78,6 +78,8 @@ final class DictationController {
         let context: ApplicationContext
         let mode: DictationMode
         let pressedAt: Date
+        /// The app in front when dictation started, whatever the context setting says.
+        var startedIn: String?
         var recordingStartedAt: Date?
         var stopRequested = false
         /// Speech/silence as seen by voice activity detection (nil when VAD isn't available).
@@ -327,7 +329,8 @@ final class DictationController {
         }
 
         interpreterSafeTransition(to: .preparing)
-        session = Session(context: context, mode: mode, pressedAt: Date())
+        session = Session(
+            context: context, mode: mode, pressedAt: Date(), startedIn: ApplicationContext.frontmost().bundleIdentifier)
         isEditingSelection = editing
         if editing {
             // Read the selection while the microphone starts.
@@ -551,23 +554,38 @@ final class DictationController {
             logger.info("AI cleanup fell back to rules: \(reason, privacy: .public)")
         }
 
-        // Insert
+        // Insert. The person may have switched apps while speaking: an excluded app is still off limits, and
+        // Return is only pressed where the dictation started.
         if phase != .inserting { interpreterSafeTransition(to: .inserting) }
+        let target = ApplicationContext.frontmost()
         do {
+            if case .excluded = ApplicationRules.resolve(
+                bundleIdentifier: target.bundleIdentifier, rules: settingsSnapshot.applicationRules,
+                defaultMode: mode, adaptToApplication: false)
+            {
+                keepUninserted(result.cleanedText, transcript: transcript, processor: result.processorIdentifier, session: current, audio: audio, settings: settingsSnapshot)
+                finishWithoutText(.appExcluded(target.displayName))
+                return
+            }
             let outcome = try await inserter.insert(
                 result.insertionText,
                 method: settingsSnapshot.insertionMethod,
-                bundleIdentifier: ApplicationContext.frontmost().bundleIdentifier,
-                submit: settingsSnapshot.autoSubmit)
+                bundleIdentifier: target.bundleIdentifier,
+                submit: settingsSnapshot.autoSubmit && target.bundleIdentifier == current.startedIn)
             session?.latency.insertionLatency = outcome.duration
             session?.latency.insertionMethod = outcome.method.rawValue
             if settingsSnapshot.vocabularyLearningEnabled, let element = outcome.element, let location = outcome.location {
                 learning.track(element: element, location: location, text: result.insertionText)
             }
         } catch let error as InsertionError {
+            // What was said into a password field may be a password; it is not kept.
+            if error != .secureField {
+                keepUninserted(result.cleanedText, transcript: transcript, processor: result.processorIdentifier, session: current, audio: audio, settings: settingsSnapshot)
+            }
             finishWithoutText(error == .secureField ? .secureTextField : .insertionFailed(error.localizedDescription))
             return
         } catch {
+            keepUninserted(result.cleanedText, transcript: transcript, processor: result.processorIdentifier, session: current, audio: audio, settings: settingsSnapshot)
             finishWithoutText(.insertionFailed(error.localizedDescription))
             return
         }
@@ -601,6 +619,25 @@ final class DictationController {
         workTask = nil
         interpreterSafeTransition(to: .completed)
         settle(after: .milliseconds(450))
+    }
+
+    /// Text that couldn't be inserted isn't lost: it is the last dictation (menu bar) and in History, like any
+    /// other, from where it can be inserted again.
+    private func keepUninserted(
+        _ text: String, transcript: Transcript, processor: String, session: Session, audio: AudioSamples, settings: OriaSettings
+    ) {
+        lastDictation = CompletedDictation(
+            text: text, rawText: transcript.text, applicationName: session.context.applicationName,
+            mode: session.mode, latency: session.latency)
+        history.record(
+            HistoryRecord(
+                finalText: text, rawText: transcript.text, duration: audio.duration,
+                applicationBundleIdentifier: session.context.bundleIdentifier,
+                applicationName: session.context.applicationName, mode: session.mode,
+                speechModel: transcript.modelID.rawValue, processingModel: processor,
+                speechLatency: transcript.processingTime, processingLatency: session.latency.processingLatency,
+                totalLatency: Date().timeIntervalSince(session.pressedAt)),
+            audio: audio, settings: settings)
     }
 
     // MARK: - Editing selected text
@@ -931,6 +968,13 @@ final class DictationController {
 
     private func microphoneInterrupted() {
         guard phase.isRecording else { return }
+        // What was said before the microphone went away is still there: write it out like a normal stop.
+        if phase == .listening, let started = session?.recordingStartedAt, Date().timeIntervalSince(started) > 1 {
+            logger.info("Microphone disconnected; finishing with what was recorded")
+            interpreter.reset()
+            stop()
+            return
+        }
         previewTask?.cancel()
         activityTask?.cancel()
         limitTask?.cancel()

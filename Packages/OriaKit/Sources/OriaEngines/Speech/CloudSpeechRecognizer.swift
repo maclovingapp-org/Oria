@@ -31,7 +31,12 @@ public struct APIKeyStore: Sendable {
         return key
     }
 
-    public func hasKey(for provider: CloudSpeechProvider) -> Bool { key(for: provider) != nil }
+    /// Asks only whether the item exists; the key itself stays in the keychain.
+    public func hasKey(for provider: CloudSpeechProvider) -> Bool {
+        var query = query(provider)
+        query[kSecMatchLimit as String] = kSecMatchLimitOne
+        return SecItemCopyMatching(query as CFDictionary, nil) == errSecSuccess
+    }
 
     public func setKey(_ key: String, for provider: CloudSpeechProvider) throws {
         let trimmed = key.trimmingCharacters(in: .whitespacesAndNewlines)

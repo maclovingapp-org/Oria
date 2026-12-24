@@ -106,7 +106,7 @@ public actor WhisperProvider: SpeechRecognitionProvider {
         let prepared = audio.padded(toMinimumDuration: 1.0, trailingSilence: 0.2)
         let started = Date()
         do {
-            let results = try await whisper.transcribe(audioArray: prepared.samples, decodeOptions: decodeOptions)
+            let results = try await transcribeWindows(prepared.samples, with: whisper, options: decodeOptions)
             let text = results.map(\.text).joined(separator: " ")
                 .trimmingCharacters(in: .whitespacesAndNewlines)
             return Transcript(
@@ -118,6 +118,25 @@ public actor WhisperProvider: SpeechRecognitionProvider {
         } catch {
             throw SpeechRecognitionError.transcriptionFailed(error.localizedDescription)
         }
+    }
+
+    /// Splits long audio into Whisper's 30-second windows and transcribes them. WhisperKit's own version leaves
+    /// out a window that fails and returns the rest as if it were complete, so words would go missing
+    /// silently. This one tries a failed window once more, then throws.
+    private func transcribeWindows(
+        _ samples: [Float], with whisper: WhisperKit, options: DecodingOptions
+    ) async throws -> [TranscriptionResult] {
+        let chunker = VADAudioChunker(vad: whisper.voiceActivityDetector ?? EnergyVAD())
+        let windows = try await chunker.chunkAll(
+            audioArray: samples, maxChunkLength: whisper.featureExtractor.windowSamples ?? 480_000, decodeOptions: options)
+        var results = await whisper.transcribeWithOptions(
+            audioArrays: windows.map(\.audioSamples), decodeOptionsArray: Array(repeating: options, count: windows.count))
+        try Task.checkCancellation()
+        for index in results.indices {
+            guard case .failure = results[index] else { continue }
+            results[index] = .success(try await whisper.transcribe(audioArray: windows[index].audioSamples, decodeOptions: options))
+        }
+        return chunker.updateSeekOffsetsForResults(chunkedResults: results, audioChunks: windows)
     }
 
     public func unload() async {

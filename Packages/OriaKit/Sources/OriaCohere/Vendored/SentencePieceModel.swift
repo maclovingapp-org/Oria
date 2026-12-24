@@ -1,6 +1,7 @@
 // Vendored from soniqo/speech-swift (a57702e6f523), Apache License 2.0 (LICENSE-speech-swift.txt).
 // Changes for Oria: removed the AudioCommon/MLXCommon dependencies, Hugging Face loading and
 // the toolkit protocol conformances; Oria downloads the weights and feeds 16 kHz audio itself.
+// Lengths read from the file are checked, so a damaged download is an error instead of a crash.
 import Foundation
 
 /// Minimal SentencePiece `.model` (`sentencepiece_model.proto`) reader.
@@ -75,23 +76,25 @@ public struct SentencePieceModel: Sendable {
         try self.init(contentsOf: URL(fileURLWithPath: modelPath))
     }
 
-    public init(data: Data) throws {
+    public init(data input: Data) throws {
+        // Offsets below count from zero, which a slice's indices don't.
+        let data = input.startIndex == 0 ? input : Data(input)
         var parsed: [Piece] = []
         var offset = 0
 
         while offset < data.count {
-            let (fieldNumber, wireType, afterTag) = Self.readTag(data: data, offset: offset)
+            let (fieldNumber, wireType, afterTag) = try Self.readTag(data: data, offset: offset)
             offset = afterTag
 
             // Top-level field 1 = repeated SentencePiece, length-delimited (wire 2)
             guard fieldNumber == 1, wireType == 2 else {
-                offset = Self.skipField(data: data, offset: offset, wireType: wireType)
+                offset = try Self.skipField(data: data, offset: offset, wireType: wireType)
                 continue
             }
 
-            let (length, afterLen) = Self.readVarint(data: data, offset: afterTag)
+            let (length, afterLen) = try Self.readVarint(data: data, offset: afterTag)
             offset = afterLen
-            let end = offset + length
+            let end = try Self.end(of: length, from: offset, limit: data.count)
 
             var piece = ""
             var score: Float = 0
@@ -99,25 +102,26 @@ public struct SentencePieceModel: Sendable {
 
             var sub = offset
             while sub < end {
-                let (subField, subWire, afterSubTag) = Self.readTag(data: data, offset: sub)
+                let (subField, subWire, afterSubTag) = try Self.readTag(data: data, offset: sub)
                 sub = afterSubTag
                 switch (subField, subWire) {
                 case (1, 2):  // piece string
-                    let (strLen, afterStrLen) = Self.readVarint(data: data, offset: sub)
-                    sub = afterStrLen
-                    if let s = String(data: data[sub..<(sub + strLen)], encoding: .utf8) {
+                    let (strLen, afterStrLen) = try Self.readVarint(data: data, offset: sub)
+                    let stringEnd = try Self.end(of: strLen, from: afterStrLen, limit: end)
+                    if let s = String(data: data[afterStrLen..<stringEnd], encoding: .utf8) {
                         piece = s
                     }
-                    sub += strLen
+                    sub = stringEnd
                 case (2, 5):  // score (fixed32 / wire type 5)
+                    _ = try Self.end(of: 4, from: sub, limit: end)
                     score = data[sub..<(sub + 4)].withUnsafeBytes { $0.loadUnaligned(as: Float.self) }
                     sub += 4
                 case (3, 0):  // type varint
-                    let (typeValue, afterType) = Self.readVarint(data: data, offset: sub)
+                    let (typeValue, afterType) = try Self.readVarint(data: data, offset: sub)
                     sub = afterType
-                    type = Int32(typeValue)
+                    type = Int32(truncatingIfNeeded: typeValue)
                 default:
-                    sub = Self.skipField(data: data, offset: sub, wireType: subWire)
+                    sub = try Self.skipField(data: data, offset: sub, wireType: subWire)
                 }
             }
 
@@ -133,37 +137,43 @@ public struct SentencePieceModel: Sendable {
 
     // MARK: - Protobuf wire helpers
 
-    private static func readVarint(data: Data, offset: Int) -> (value: Int, newOffset: Int) {
+    /// Where a field of `length` bytes ends, if it fits.
+    private static func end(of length: Int, from offset: Int, limit: Int) throws -> Int {
+        guard length >= 0, offset <= limit, length <= limit - offset else { throw SentencePieceModelError.truncated }
+        return offset + length
+    }
+
+    private static func readVarint(data: Data, offset: Int) throws -> (value: Int, newOffset: Int) {
         var result = 0
         var shift = 0
         var off = offset
         while off < data.count {
             let byte = Int(data[off])
             off += 1
-            result |= (byte & 0x7F) << shift
-            if byte & 0x80 == 0 { break }
+            if shift < Int.bitWidth { result |= (byte & 0x7F) << shift }
+            if byte & 0x80 == 0 { return (result, off) }
             shift += 7
         }
-        return (result, off)
+        throw SentencePieceModelError.truncated
     }
 
-    private static func readTag(data: Data, offset: Int) -> (fieldNumber: Int, wireType: Int, newOffset: Int) {
-        let (tag, newOffset) = readVarint(data: data, offset: offset)
+    private static func readTag(data: Data, offset: Int) throws -> (fieldNumber: Int, wireType: Int, newOffset: Int) {
+        let (tag, newOffset) = try readVarint(data: data, offset: offset)
         return (tag >> 3, tag & 0x07, newOffset)
     }
 
-    private static func skipField(data: Data, offset: Int, wireType: Int) -> Int {
+    private static func skipField(data: Data, offset: Int, wireType: Int) throws -> Int {
         switch wireType {
         case 0:
-            let (_, newOffset) = readVarint(data: data, offset: offset)
+            let (_, newOffset) = try readVarint(data: data, offset: offset)
             return newOffset
         case 1:
-            return offset + 8
+            return try end(of: 8, from: offset, limit: data.count)
         case 2:
-            let (length, newOffset) = readVarint(data: data, offset: offset)
-            return newOffset + length
+            let (length, newOffset) = try readVarint(data: data, offset: offset)
+            return try end(of: length, from: newOffset, limit: data.count)
         case 5:
-            return offset + 4
+            return try end(of: 4, from: offset, limit: data.count)
         default:
             return data.count
         }
@@ -172,12 +182,15 @@ public struct SentencePieceModel: Sendable {
 
 public enum SentencePieceModelError: Error, CustomStringConvertible {
     case emptyModel
+    case truncated
     case invalidFile(URL)
 
     public var description: String {
         switch self {
         case .emptyModel:
             return "SentencePiece model contained no pieces"
+        case .truncated:
+            return "SentencePiece model is damaged or incomplete"
         case .invalidFile(let url):
             return "Could not read SentencePiece model at \(url.path)"
         }

@@ -56,6 +56,18 @@ public struct OriaPaths: Sendable {
         }
     }
 
+    /// Deletes the files directly inside `directory` that were last written before `date`.
+    public static func removeFiles(in directory: URL, writtenBefore date: Date) {
+        let files = (try? FileManager.default.contentsOfDirectory(
+            at: directory, includingPropertiesForKeys: [.contentModificationDateKey, .isRegularFileKey])) ?? []
+        for file in files {
+            guard let values = try? file.resourceValues(forKeys: [.contentModificationDateKey, .isRegularFileKey]),
+                values.isRegularFile == true, let written = values.contentModificationDate, written < date
+            else { continue }
+            try? FileManager.default.removeItem(at: file)
+        }
+    }
+
     /// Total bytes used by a directory tree.
     public static func allocatedSize(of url: URL) -> Int64 {
         guard let enumerator = FileManager.default.enumerator(

@@ -1,5 +1,27 @@
 import Foundation
 
+/// The keys whose press Oria kept from the focused app. Their repeats and release are kept back too, and no
+/// others: an app that sees a key go down but never up treats it as held.
+public struct ConsumedKeys: Sendable {
+    private var keys = Set<UInt16>()
+
+    public init() {}
+
+    /// Call for every key press with whether it was consumed as a shortcut. Returns whether to keep it back.
+    public mutating func press(_ key: UInt16, isRepeat: Bool, consumed: Bool) -> Bool {
+        if consumed { keys.insert(key); return true }
+        // Still held after its modifiers were released: these repeats would type into the app.
+        if isRepeat, keys.contains(key) { return true }
+        keys.remove(key)
+        return false
+    }
+
+    /// Returns whether to keep the release back.
+    public mutating func release(_ key: UInt16) -> Bool { keys.remove(key) != nil }
+
+    public mutating func reset() { keys = [] }
+}
+
 /// Turns raw shortcut key events into dictation intents for push-to-talk and toggle modes.
 ///
 /// Pure and clock-injected so the timing rules are unit-testable.

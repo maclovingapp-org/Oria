@@ -4,11 +4,13 @@ import SQLite3
 public enum HistoryStoreError: Error, LocalizedError, Sendable {
     case openFailed(String)
     case statementFailed(String)
+    case damaged
 
     public var errorDescription: String? {
         switch self {
         case .openFailed(let message): "Couldn't open the history database: \(message)"
         case .statementFailed(let message): "History database error: \(message)"
+        case .damaged: "The history database is damaged."
         }
     }
 }
@@ -27,6 +29,18 @@ public actor HistoryStore {
     private let url: URL
 
     private static let transient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
+
+    /// Opens the history. A damaged database is set aside (not deleted) and a new one started, so history
+    /// keeps working afterwards.
+    public static func open(url: URL) throws -> (store: HistoryStore, setAside: URL?) {
+        do {
+            return (try HistoryStore(url: url), nil)
+        } catch HistoryStoreError.damaged {
+            let moved = OriaPaths.setAsideUnreadable(url)
+            for suffix in ["-wal", "-shm"] { try? FileManager.default.removeItem(atPath: url.path + suffix) }
+            return (try HistoryStore(url: url), moved)
+        }
+    }
 
     public init(url: URL) throws {
         self.url = url
@@ -78,7 +92,9 @@ public actor HistoryStore {
             );
             CREATE INDEX IF NOT EXISTS dictations_created_at ON dictations(created_at DESC);
             """
-        guard sqlite3_exec(db, schema, nil, nil, nil) == SQLITE_OK else {
+        let status = sqlite3_exec(db, schema, nil, nil, nil)
+        if status == SQLITE_CORRUPT || status == SQLITE_NOTADB { throw HistoryStoreError.damaged }
+        guard status == SQLITE_OK else {
             throw HistoryStoreError.statementFailed(String(cString: sqlite3_errmsg(db)))
         }
     }

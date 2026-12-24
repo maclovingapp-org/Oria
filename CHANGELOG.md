@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.2
+
+- If your text can't be inserted, it's kept: find it in the menu bar or in History.
+- If the microphone disconnects, Oria writes what you had said so far.
+- The key you use in your shortcut works normally in other apps again.
+- Oria no longer types into an excluded app you switch to while speaking.
+- A damaged model file or history no longer stops Oria from working.
+
 ## 1.1.1
 
 - The Models page now keeps its explanation of how the models run in a separate section above the list of models.

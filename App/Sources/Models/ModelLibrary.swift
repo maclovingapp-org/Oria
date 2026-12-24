@@ -62,6 +62,8 @@ final class ModelLibrary {
         self.languageStore = languageStore
         self.paths = paths
         self.manifest = ModelManifest.load(from: paths.modelManifest)
+        // An update cut off by quitting leaves up to several gigabytes behind. No update runs yet.
+        try? FileManager.default.removeItem(at: paths.modelStaging)
         refresh()
     }
 
@@ -105,16 +107,17 @@ final class ModelLibrary {
         tasks[id] = Task { [weak self] in
             do {
                 try await store.download(id, progress: report)
-                guard let self else { return }
+                // Cancelled: `cancelDownload` has set the state, which may belong to a new download by now.
+                guard let self, !Task.isCancelled else { return }
                 self.tasks[id] = nil
                 self.states[id] = nil
                 self.refresh()
                 self.onDownloaded?(id)
                 await self.recordInstalledVersion(.speech(id))
             } catch {
-                guard let self else { return }
+                guard let self, !Task.isCancelled else { return }
                 self.tasks[id] = nil
-                self.states[id] = Task.isCancelled ? .notDownloaded : .failed(error.localizedDescription)
+                self.states[id] = .failed(error.localizedDescription)
             }
         }
     }
@@ -150,16 +153,16 @@ final class ModelLibrary {
         writerTask = Task { [weak self] in
             do {
                 try await store.download(LanguageModelCatalog.defaultModel, progress: report)
-                guard let self else { return }
+                guard let self, !Task.isCancelled else { return }
                 self.writerTask = nil
                 self.writerState = .notDownloaded
                 self.refresh()
                 self.onWriterChanged?()
                 await self.recordInstalledVersion(.writer)
             } catch {
-                guard let self else { return }
+                guard let self, !Task.isCancelled else { return }
                 self.writerTask = nil
-                self.writerState = Task.isCancelled ? .notDownloaded : .failed(error.localizedDescription)
+                self.writerState = .failed(error.localizedDescription)
             }
         }
     }

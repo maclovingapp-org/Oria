@@ -503,7 +503,7 @@
 			mainGroup = FC82026444F737B854F35517;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				0DEF8B8DB5DCF2F5799650AA /* XCRemoteSwiftPackageReference "MaclovingKit" */,
+				2DD8A8094D793DBFB9EAD9FD /* XCRemoteSwiftPackageReference "MaclovingKit" */,
 				8C23604147BD52E772E70FCB /* XCRemoteSwiftPackageReference "Sparkle" */,
 				DB0CDFAEDA3EB05A4EB464C3 /* XCLocalSwiftPackageReference "Packages/OriaKit" */,
 			);
@@ -819,7 +819,7 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		0DEF8B8DB5DCF2F5799650AA /* XCRemoteSwiftPackageReference "MaclovingKit" */ = {
+		2DD8A8094D793DBFB9EAD9FD /* XCRemoteSwiftPackageReference "MaclovingKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/maclovingapp-org/macloving-kit";
 			requirement = {
@@ -831,8 +831,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/sparkle-project/Sparkle";
 			requirement = {
-				kind = exactVersion;
-				version = 2.10.0;
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.11.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -845,7 +845,7 @@
 		};
 		7D9E3B20B8D094861D580646 /* MaclovingOnboarding */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 0DEF8B8DB5DCF2F5799650AA /* XCRemoteSwiftPackageReference "MaclovingKit" */;
+			package = 2DD8A8094D793DBFB9EAD9FD /* XCRemoteSwiftPackageReference "MaclovingKit" */;
 			productName = MaclovingOnboarding;
 		};
 		8986D6C303078CEF18B78C3C /* OriaCore */ = {
@@ -858,7 +858,7 @@
 		};
 		AA44D0A1E71D1906FEEF0D83 /* MaclovingKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 0DEF8B8DB5DCF2F5799650AA /* XCRemoteSwiftPackageReference "MaclovingKit" */;
+			package = 2DD8A8094D793DBFB9EAD9FD /* XCRemoteSwiftPackageReference "MaclovingKit" */;
 			productName = MaclovingKit;
 		};
 		FE529E362EC115A0E8F07966 /* OriaEngines */ = {
